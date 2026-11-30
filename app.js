@@ -21,7 +21,7 @@ const photos=[
  {id:'dsc06057',type:'couple',alt:'Une main posée avec tendresse sur l’épaule de l’autre',position:'50% 50%'}
 ];
 let filter='all',expanded=false,currentPhoto=0,filteredPhotos=photos;
-function renderGallery(){filteredPhotos=photos.filter(p=>filter==='all'||p.type===filter);const visible=expanded?filteredPhotos:filteredPhotos.slice(0,6);const gallery=$('#gallery');gallery.replaceChildren();visible.forEach((photo,index)=>{const button=document.createElement('button');button.className='gallery-item signed';button.setAttribute('aria-label','Agrandir : '+photo.alt);const img=document.createElement('img');img.src=`assets/${photo.id}-small.webp`;img.alt=photo.alt;img.loading='lazy';img.style.objectPosition=photo.position;const signature=document.createElement('span');signature.className='photo-signature';signature.textContent='Le studio de Vivi';const zoom=document.createElement('span');zoom.className='gallery-zoom';zoom.setAttribute('aria-hidden','true');zoom.textContent='↗';button.append(img,signature,zoom);button.addEventListener('click',()=>openPhoto(index));gallery.append(button);});const more=$('#gallery-more');more.hidden=filteredPhotos.length<=6;more.textContent=expanded?'Voir moins de photographies ↑':'Encore un peu d’émotion ↓';}
+function renderGallery(){filteredPhotos=photos.filter(p=>filter==='all'||p.type===filter);const visible=expanded?filteredPhotos:filteredPhotos.slice(0,6);const gallery=$('#gallery');gallery.replaceChildren();visible.forEach((photo,index)=>{const button=document.createElement('button');button.className='gallery-item signed';button.setAttribute('aria-label','Agrandir : '+photo.alt);const img=document.createElement('img');img.src=`assets/${photo.id}-small.webp`;img.alt=photo.alt;img.loading='lazy';img.style.objectPosition=photo.position;const signature=document.createElement('span');signature.className='photo-signature';signature.textContent='Le studio de Vivi';button.append(img,signature);button.addEventListener('click',()=>openPhoto(index));gallery.append(button);});const more=$('#gallery-more');more.hidden=filteredPhotos.length<=6;more.textContent=expanded?'Voir moins de photographies':'Encore un peu d’émotion';}
 $$('[data-filter]').forEach(button=>button.addEventListener('click',()=>{filter=button.dataset.filter;expanded=false;$$('[data-filter]').forEach(b=>{const active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});renderGallery();}));
 $('#gallery-more').addEventListener('click',()=>{expanded=!expanded;renderGallery();if(!expanded)$('#portfolio').scrollIntoView({behavior:'instant'});});
 renderGallery();
@@ -37,7 +37,7 @@ const services={
  naissance:{tag:'LES TOUT PREMIERS JOURS',title:'Une petite rencontre.<br><em>Un grand amour.</em>',image:'naissance-pixabay.webp',alt:'Petits pieds d’un nouveau-né enveloppé dans une couverture blanche — photo Pixabay',intro:'Les premiers regards, les petites mains et cette nouvelle façon d’être ensemble. Des images pour retrouver, plus tard, la douceur des débuts.',paragraph:'Nous échangeons sur vos envies et sur le cadre de la séance, notamment à domicile. Je vous accompagne pour que ce moment reste simple et naturel.',items:['Des photographies de vos premiers liens.','Toutes les photos livrées sont retouchées.','Livraison via une plateforme de partage, sous 1 mois et demi maximum.'],select:'Naissance',cta:'Préparer notre rencontre',stock:true}
 };
 const serviceDialog=$('#service-dialog');
-$$('[data-service]').forEach(button=>button.addEventListener('click',()=>{const s=services[button.dataset.service];$('#service-content').innerHTML=`<div class="dialog-layout"><div class="dialog-visual ${s.stock?'':'signed'}"><img src="assets/${s.image}" alt="${s.alt}">${s.stock?'<span class="stock-credit">Photo Pixabay</span>':'<span class="photo-signature">Le studio de Vivi</span>'}</div><div class="dialog-copy"><p class="eyebrow">${s.tag}</p><h2 id="service-dialog-title">${s.title}</h2><p>${s.intro}</p><p>${s.paragraph}</p><ul>${s.items.map(item=>`<li>${item}</li>`).join('')}</ul><a class="button service-contact" href="#contact">${s.cta} <span aria-hidden="true">↗</span></a><p class="dialog-rate">Formules et tarifs communiqués sur demande.</p></div></div>`;$('.service-contact',serviceDialog).addEventListener('click',()=>{$('#prestation').value=s.select;serviceDialog.close();});openDialog(serviceDialog);}));
+$$('[data-service]').forEach(button=>button.addEventListener('click',()=>{const s=services[button.dataset.service];$('#service-content').innerHTML=`<div class="dialog-layout"><div class="dialog-visual ${s.stock?'':'signed'}"><img src="assets/${s.image}" alt="${s.alt}">${s.stock?'<span class="stock-credit">Photo Pixabay</span>':'<span class="photo-signature">Le studio de Vivi</span>'}</div><div class="dialog-copy"><p class="eyebrow">${s.tag}</p><h2 id="service-dialog-title">${s.title}</h2><p>${s.intro}</p><p>${s.paragraph}</p><ul>${s.items.map(item=>`<li>${item}</li>`).join('')}</ul><a class="button service-contact" href="#contact">${s.cta}</a><p class="dialog-rate">Formules et tarifs communiqués sur demande.</p></div></div>`;$('.service-contact',serviceDialog).addEventListener('click',()=>{$('#prestation').value=s.select;serviceDialog.close();});openDialog(serviceDialog);}));
 $$('[data-select]').forEach(a=>a.addEventListener('click',()=>{$('#prestation').value=a.dataset.select;}));
 $('#contact-form').addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget;if(!form.reportValidity())return;const data=new FormData(form);const date=data.get('date')?new Intl.DateTimeFormat('fr-FR').format(new Date(`${data.get('date')}T12:00:00`)):'À définir';const subject=`Demande ${data.get('prestation')} — ${data.get('prenom')}`;const body=`Bonjour Virginie,\n\nJe m’appelle ${data.get('prenom')} et j’aimerais vous parler d’un projet ${data.get('prestation').toLowerCase()}.\n\nDate envisagée : ${date}\nLieu : ${data.get('lieu')||'À définir'}\nTéléphone : ${data.get('telephone')||'Non indiqué'}\nMon e-mail : ${data.get('email')}\n\n${data.get('message')}\n\nÀ bientôt,\n${data.get('prenom')}`;const mailto=`mailto:contact@lestudiodevivi.fr?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;const status=$('#form-status');status.replaceChildren(document.createTextNode('Votre message est prêt à être envoyé depuis votre application e-mail. Si elle ne s’ouvre pas, '));const retry=document.createElement('a');retry.href=mailto;retry.textContent='cliquez ici';status.append(retry,document.createTextNode(' ou contactez Virginie au 06 15 68 30 00.'));window.location.href=mailto;});
 const legal={conditions:`<div class="legal-copy"><p class="eyebrow">LE STUDIO DE VIVI</p><h2 id="legal-dialog-title">Conditions générales</h2><p class="legal-notice">Document à finaliser avec Virginie avant la publication du site.</p><p>Les conditions générales préciseront les modalités de réservation, de paiement, d’annulation, de report et de livraison des photographies. Elles seront mises à disposition ici dans la version définitive.</p><p>Cette version de présentation ne permet ni de payer ni de réserver automatiquement une prestation. Les conditions applicables à votre demande sont à confirmer directement avec Virginie.</p></div>`,mentions:`<div class="legal-copy"><p class="eyebrow">LE STUDIO DE VIVI</p><h2 id="legal-dialog-title">Mentions légales</h2><p class="legal-notice">Version de présentation : les informations légales doivent être complétées et validées avant toute publication publique.</p><h3>Contact de l’activité</h3><p>Virginie Saulo — Le studio de Vivi<br>Photographe dans l’Hérault<br>Téléphone : <a href="tel:+33615683000">06 15 68 30 00</a><br>E-mail : <a href="mailto:contact@lestudiodevivi.fr">contact@lestudiodevivi.fr</a></p><h3>Informations à compléter</h3><p>Les coordonnées légales complètes de l’entreprise, son numéro d’immatriculation vérifié, les informations relatives à l’hébergeur retenu, la direction de publication et les informations applicables à la médiation seront ajoutées dans la version définitive.</p><h3>Crédits visuels</h3><p>Les photographies de mariage et de couple ont été fournies par Virginie Saulo. Les photos d’illustration des rubriques grossesse et naissance ont été fournies depuis Pixabay : fotofreakskl pour la grossesse et marjonhorn pour la naissance. Ces deux photos ne sont pas des réalisations de Virginie Saulo.</p><h3>Conception</h3><p>Conception et création du site : Karine Lopez.</p></div>`,confidentialite:`<div class="legal-copy"><p class="eyebrow">LE STUDIO DE VIVI</p><h2 id="legal-dialog-title">Confidentialité</h2><h3>Votre message</h3><p>Le formulaire prépare un e-mail dans votre application de messagerie. Le site n’envoie pas lui-même de message et n’enregistre pas les informations saisies dans une base de données. Vous décidez de l’envoi depuis votre messagerie.</p><p>Les données que vous choisissez d’envoyer à Virginie sont destinées à lui permettre de vous répondre. La politique complète de traitement des demandes devra être précisée avec l’activité avant la publication publique du site.</p><h3>Navigation</h3><p>Cette version n’intègre aucun outil publicitaire, traceur d’analyse d’audience ou cookie applicatif ajouté par le site. Les polices et images sont hébergées avec les fichiers du site. L’hébergeur et le dispositif d’accès à l’aperçu peuvent traiter des données techniques nécessaires au service.</p><h3>Liens externes</h3><p>Le lien Instagram ouvre un service externe, qui applique sa propre politique de confidentialité.</p><h3>Une question ?</h3><p>Vous pouvez écrire à <a href="mailto:contact@lestudiodevivi.fr">contact@lestudiodevivi.fr</a>.</p></div>`};
@@ -53,23 +53,78 @@ const processSteps=[
 ];
 let processIndex=0;
 let processSoundEnabled=true;
-const pageTurnAudio=$('#page-turn-audio');
-pageTurnAudio.volume=.28;
-function playPageTurn(){if(!processSoundEnabled)return;pageTurnAudio.currentTime=0;const playback=pageTurnAudio.play();if(playback)playback.catch(()=>{});}
-$('#process-sound').addEventListener('click',()=>{processSoundEnabled=!processSoundEnabled;const button=$('#process-sound');button.setAttribute('aria-pressed',String(processSoundEnabled));button.setAttribute('aria-label',processSoundEnabled?'Désactiver le son de page':'Activer le son de page');$('span',button).textContent=processSoundEnabled?'Son activé':'Son coupé';if(!processSoundEnabled)pageTurnAudio.pause();});
-function renderProcess(index){
- const previousIndex=processIndex;
- processIndex=(index+processSteps.length)%processSteps.length;
- if(previousIndex!==processIndex)playPageTurn();
- const current=processSteps[processIndex],next=processSteps[(processIndex+1)%processSteps.length];
- $('#process-kicker').textContent=current.kicker;$('#process-title').textContent=current.title;$('#process-description').textContent=current.description;
- $('#process-next-title').textContent=next.title;$('#process-next-description').textContent=next.preview;
- $('#process-upcoming-label').textContent=processIndex===processSteps.length-1?'REVOIR LE DÉROULEMENT':'À SUIVRE';
- $('#process-upcoming').setAttribute('aria-label',(processIndex===processSteps.length-1?'Revenir au début : ':'Afficher l’étape suivante : ')+next.title.toLowerCase());
- $('#process-prev').disabled=processIndex===0;$('#process-next').setAttribute('aria-label',processIndex===processSteps.length-1?'Revenir au premier échange':'Étape suivante');
- $$('[data-step]').forEach(button=>{const active=Number(button.dataset.step)===processIndex;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});
- const panel=$('.process-current');panel.classList.remove('is-changing');void panel.offsetWidth;panel.classList.add('is-changing');
+let processChanging=false;
+const leafRustleAudio=$('#page-turn-audio');
+leafRustleAudio.volume=.12;
+function playLeafRustle(){
+ if(!processSoundEnabled)return;
+ leafRustleAudio.currentTime=0;
+ const playback=leafRustleAudio.play();
+ if(playback)playback.catch(()=>{});
 }
-$('#process-upcoming').addEventListener('click',()=>renderProcess(processIndex+1));$('#process-next').addEventListener('click',()=>renderProcess(processIndex+1));$('#process-prev').addEventListener('click',()=>renderProcess(processIndex-1));
+$('#process-sound').addEventListener('click',()=>{
+ processSoundEnabled=!processSoundEnabled;
+ const button=$('#process-sound');
+ button.setAttribute('aria-pressed',String(processSoundEnabled));
+ button.setAttribute('aria-label',processSoundEnabled?'Couper le bruissement':'Activer le bruissement');
+ $('span',button).textContent=processSoundEnabled?'Son activé':'Son coupé';
+ if(!processSoundEnabled)leafRustleAudio.pause();
+});
+function updateProcessContent(index){
+ processIndex=index;
+ const current=processSteps[index],next=processSteps[(index+1)%processSteps.length];
+ $('#process-kicker').textContent=current.kicker;
+ $('#process-title').textContent=current.title;
+ $('#process-description').textContent=current.description;
+ $('#process-next-title').textContent=next.title;
+ $('#process-next-description').textContent=next.preview;
+ $('#process-upcoming-label').textContent=index===processSteps.length-1?'REVOIR LE DÉROULEMENT':'À SUIVRE';
+ $('#process-upcoming').setAttribute('aria-label',(index===processSteps.length-1?'Revenir au début : ':'Afficher l’étape suivante : ')+next.title.toLowerCase());
+ $$('[data-step]').forEach(button=>{
+  const active=Number(button.dataset.step)===index;
+  button.classList.toggle('active',active);
+  button.setAttribute('aria-pressed',String(active));
+ });
+}
+async function renderProcess(index){
+ const target=(index+processSteps.length)%processSteps.length;
+ if(processChanging||target===processIndex)return;
+ playLeafRustle();
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){updateProcessContent(target);return;}
+ processChanging=true;
+ const panel=$('.process-current'),upcoming=$('#process-upcoming'),deck=$('.process-deck');
+ const currentBounds=panel.getBoundingClientRect(),nextBounds=upcoming.getBoundingClientRect();
+ const forward=target===(processIndex+1)%processSteps.length;
+ const incoming=panel.cloneNode(true);
+ incoming.classList.add('process-entering');
+ incoming.removeAttribute('aria-live');incoming.removeAttribute('aria-atomic');
+ incoming.setAttribute('aria-hidden','true');
+ $$('[id]',incoming).forEach(element=>element.removeAttribute('id'));
+ $('.process-kicker',incoming).textContent=processSteps[target].kicker;
+ $('h3',incoming).textContent=processSteps[target].title;
+ $('p:last-child',incoming).textContent=processSteps[target].description;
+ deck.append(incoming);
+ deck.setAttribute('aria-busy','true');
+ const startTransform=forward
+  ?`translate(${nextBounds.left-currentBounds.left}px, ${nextBounds.top-currentBounds.top}px) scale(${nextBounds.width/currentBounds.width}, ${nextBounds.height/currentBounds.height}) rotate(4deg)`
+  :'translateY(12px) scale(.98)';
+ const timing={duration:600,easing:'cubic-bezier(.22,.65,.3,1)',fill:'both'};
+ const outgoing=panel.animate([{opacity:1},{opacity:0}],{...timing,duration:380});
+ const preview=upcoming.animate([{opacity:getComputedStyle(upcoming).opacity},{opacity:0}],{...timing,duration:160});
+ const entering=incoming.animate([
+  {opacity:.25,transform:startTransform,background:'#eff2e5'},
+  {opacity:1,transform:'translate(0,0) scale(1) rotate(0)',background:'#e2e8d5'}
+ ],timing);
+ try{await entering.finished;updateProcessContent(target);}
+ finally{
+  incoming.remove();outgoing.cancel();preview.cancel();
+  deck.removeAttribute('aria-busy');processChanging=false;
+ }
+}
+$('#process-upcoming').addEventListener('click',()=>renderProcess(processIndex+1));
 $$('[data-step]').forEach(button=>button.addEventListener('click',()=>renderProcess(Number(button.dataset.step))));
-$('.process-carousel').addEventListener('keydown',event=>{if(event.target!==event.currentTarget)return;if(event.key==='ArrowRight'){event.preventDefault();renderProcess(processIndex+1);}if(event.key==='ArrowLeft'&&processIndex>0){event.preventDefault();renderProcess(processIndex-1);}});
+$('.process-carousel').addEventListener('keydown',event=>{
+ if(event.target!==event.currentTarget)return;
+ if(event.key==='ArrowRight'){event.preventDefault();renderProcess(processIndex+1);}
+ if(event.key==='ArrowLeft'&&processIndex>0){event.preventDefault();renderProcess(processIndex-1);}
+});
