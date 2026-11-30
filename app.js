@@ -8,6 +8,17 @@ menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('ari
 $$('a',navigation).forEach(a=>a.addEventListener('click',closeMenu));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
 window.addEventListener('resize',()=>{if(window.innerWidth>800)closeMenu();});
+// Cadrer les ancres sous le menu fixe selon les espacements de chaque section.
+function alignSectionAnchors(){
+ $$('main section[id]:not(#accueil)').forEach(section=>{
+  const topPadding=parseFloat(getComputedStyle(section).paddingTop)||0;
+  const contentGap=section.id==='portfolio'?topPadding:section.id==='virginie'?topPadding/2:12;
+  section.style.scrollMarginTop=`${contentGap-topPadding}px`;
+ });
+}
+alignSectionAnchors();
+window.addEventListener('resize',alignSectionAnchors);
+
 const photos=[
  {id:'dsc08187',type:'mariage',alt:'Un baiser de mariés sous les oliviers',position:'50% 40%'},
  {id:'dsc06178',type:'couple',alt:'Un couple enlacé dans les vagues, face à la mer',position:'50% 50%'},
