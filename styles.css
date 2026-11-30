@@ -66,7 +66,12 @@
 @media(max-width:800px){:root{--header-height:144px}.site-header nav{top:var(--header-height)}.site-header .brand-logo{width:140px}.footer-bar{grid-template-columns:155px 1fr 135px;gap:22px}.footer-logo{width:150px}.footer-legal{padding-left:22px}.footer-legal button{font-size:13px}.footer-credit{font-size:12px}.footer-credit strong{font-size:20px}}
 @media(max-width:560px){.footer-bar{grid-template-columns:1fr;justify-items:center;gap:22px;padding-block:30px}.footer-identity{gap:7px}.footer-logo{width:180px}.footer-legal{width:100%;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px 22px;padding:21px 0 0;border-left:0;border-top:1px solid #cdd4bd}.footer-legal button{font-size:13px;text-align:center}.footer-credit{text-align:center;font-size:12px}.footer-credit strong{display:block;margin:3px 0 0;font-size:21px}}
 
-/* Logo en filigrane sous le contenu du formulaire. */
-#contact-form.contact-panel{isolation:isolate;overflow:hidden}
-#contact-form.contact-panel:before{content:'';position:absolute;inset:24px 12px;background:url('assets/logo-studio-vivi.png') center/90% auto no-repeat;opacity:.09;z-index:-1;pointer-events:none}
-@media(max-width:560px){#contact-form.contact-panel:before{inset:16px 0;background-size:96% auto}}
+/* Coordonnées, identité du studio et formulaire en trois colonnes. */
+.contact .contact-grid{grid-template-columns:minmax(210px,.85fr) minmax(160px,.65fr) minmax(360px,1.5fr);gap:28px;align-items:center}
+.contact .contact-copy{align-self:center;padding:0;min-width:0}
+.contact-brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-width:0}
+.contact-brand img{width:100%;height:auto;max-width:290px;object-fit:contain}
+.contact-brand figcaption{font-size:12px;line-height:1.6;letter-spacing:1px;color:#667456;text-align:center}
+.contact .contact-panel{min-width:0}
+@media(max-width:980px){.contact .contact-grid{grid-template-columns:1fr .8fr;gap:35px}.contact .contact-panel{grid-column:1/-1}.contact-brand img{max-width:270px}}
+@media(max-width:560px){.contact .contact-grid{grid-template-columns:1fr;gap:31px}.contact-brand{padding:5px 0 8px;gap:10px}.contact-brand img{width:240px;max-width:85%}.contact-brand figcaption{font-size:11px}.contact .contact-panel{grid-column:auto}}
