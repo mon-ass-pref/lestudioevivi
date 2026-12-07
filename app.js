@@ -84,12 +84,15 @@ $('#process-sound').addEventListener('click',()=>{
  $('span',button).textContent=processSoundEnabled?'Son activé':'Son coupé';
  if(!processSoundEnabled)leafRustleAudio.pause();
 });
-function updateProcessContent(index){
- processIndex=index;
- const current=processSteps[index],next=processSteps[(index+1)%processSteps.length];
- $('#process-kicker').textContent=current.kicker;
- $('#process-title').textContent=current.title;
- $('#process-description').textContent=current.description;
+const processPanel=$('.process-current'),processBack=$('#process-upcoming'),processDeck=$('.process-deck');
+function showCurrent(index){
+ const step=processSteps[index];
+ $('#process-kicker').textContent=step.kicker;
+ $('#process-title').textContent=step.title;
+ $('#process-description').textContent=step.description;
+}
+function showNext(index){
+ const next=processSteps[(index+1)%processSteps.length];
  $('#process-next-title').textContent=next.title;
  $('#process-next-description').textContent=next.preview;
  $('#process-upcoming-label').textContent=index===processSteps.length-1?'REVOIR LE DÉROULEMENT':'À SUIVRE';
@@ -100,17 +103,35 @@ function updateProcessContent(index){
   button.setAttribute('aria-pressed',String(active));
  });
 }
-let cardTravel=null;
+let finishTurn=null;
 function renderProcess(index){
  const target=(index+processSteps.length)%processSteps.length;
  if(target===processIndex)return;
- updateProcessContent(target);
+ if(finishTurn)finishTurn();
+ processIndex=target;
  playLeafRustle();
- if(cardTravel)cardTravel.cancel();
- const panel=$('.process-current');
- if(panel.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-  cardTravel=panel.animate([{transform:'translate(7px, 2px) rotate(.35deg)'},{transform:'translate(0, 0) rotate(0)'}],{duration:270,easing:'ease-out'});
+ if(!processPanel.animate||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  showCurrent(target);showNext(target);return;
  }
+ // The front remains solid underneath. The next preview is already in place behind the moving sheet.
+ const sheet=processPanel.cloneNode(true);
+ sheet.classList.add('process-travelling');sheet.setAttribute('aria-hidden','true');
+ sheet.removeAttribute('aria-live');sheet.removeAttribute('aria-atomic');
+ sheet.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'));
+ const step=processSteps[target];
+ sheet.querySelector('h3').textContent=step.title;
+ sheet.querySelector('.process-kicker').textContent=step.kicker;
+ sheet.querySelector('p:last-child').textContent=step.description;
+ const rect=el=>({left:el.offsetLeft+'px',top:el.offsetTop+'px',width:el.offsetWidth+'px',height:el.offsetHeight+'px'});
+ const a=rect(processBack),b=rect(processPanel),backStyle=getComputedStyle(processBack),frontStyle=getComputedStyle(processPanel);
+ const from={...a,transform:backStyle.transform,padding:backStyle.padding,backgroundColor:backStyle.backgroundColor};
+ const to={...b,transform:'rotate(0deg)',padding:frontStyle.padding,backgroundColor:frontStyle.backgroundColor};
+ processDeck.append(sheet);
+ showNext(target);
+ const anim=sheet.animate([from,to],{duration:480,easing:'cubic-bezier(.27,.75,.19,1)',fill:'both'});
+ const articles=processPanel.animate([{transform:'none'},{transform:'translate(-1.3%,2px) rotate(-.8deg)',offset:.52},{transform:'none'}],{duration:480,easing:'ease-in-out'});
+ const finish=()=>{if(finishTurn!==finish)return;finishTurn=null;showCurrent(target);sheet.remove();anim.cancel();articles.cancel();};
+ finishTurn=finish;anim.finished.then(finish,()=>{});
 }
 $('#process-upcoming').addEventListener('click',()=>renderProcess(processIndex+1));
 $$('[data-step]').forEach(button=>button.addEventListener('click',()=>renderProcess(Number(button.dataset.step))));
@@ -121,6 +142,6 @@ $('.process-carousel').addEventListener('keydown',event=>{
 });
 
 // Le lien de la formule garde le choix de prestation dans le formulaire.
-$$('[data-demande]').forEach(lien=>lien.addEventListener('click',()=>{$('#prestation').value=lien.dataset.demande;const note=$('#contact-form textarea[name="message"]');if(lien.dataset.formule && (!note.value.trim() || note.value===note.dataset.suggestion)){note.value='Bonjour Virginie, je souhaite des informations sur la formule '+lien.dataset.formule+'.';note.dataset.suggestion=note.value;}else if(!lien.dataset.formule && note.value===note.dataset.suggestion){note.value='';delete note.dataset.suggestion;}}));
+$$('[data-demande]').forEach(lien=>lien.addEventListener('click',()=>{$('#prestation').value=lien.dataset.demande;const note=$('#contact-form textarea[name="message"]');if(lien.dataset.formule && (!note.value.trim() || note.value===note.dataset.suggestion)){note.value='Bonjour Virginie, je souhaite des informations sur le '+lien.dataset.formule+'.';note.dataset.suggestion=note.value;}else if(!lien.dataset.formule && note.value===note.dataset.suggestion){note.value='';delete note.dataset.suggestion;}}));
 
 $('#prestation').addEventListener('change',()=>{const note=$('#contact-form textarea[name="message"]');if(note.dataset.suggestion && note.value===note.dataset.suggestion)note.value='';delete note.dataset.suggestion;});

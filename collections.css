@@ -30,3 +30,6 @@
 @media(prefers-reduced-motion:no-preference){.about-paper svg{animation:vivi-flower-sway 4.4s ease-in-out infinite}}
 /* La carte arrière et la fiche active gardent leur surface pendant toute la transition. */
 .process-deck .process-upcoming,.process-deck .process-upcoming:hover{opacity:1;background:#cbd2bf}
+
+.wedding-packs .w-pack{border-radius:clamp(16px,1.8vw,25px);box-shadow:inset 0 1px 0 rgb(255 255 255 / .7),0 2px 3px rgb(61 46 37 / .06),0 9px 20px -10px rgb(61 46 37 / .22)}
+.process-deck .process-travelling{position:absolute;z-index:4;min-height:0;max-width:none;box-sizing:border-box;pointer-events:none;overflow:hidden;transform-origin:center;box-shadow:0 12px 25px #21311d3b;opacity:1}
