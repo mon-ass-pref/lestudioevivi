@@ -102,10 +102,12 @@
 @media(max-width:740px){.wish-flight{width:calc(var(--size)*.82);opacity:calc(var(--alpha)*.78)}.wish-flight:nth-of-type(even){display:none}}
 @media(prefers-reduced-motion:reduce){.wish-flight{display:none}.wish-loose{opacity:.6;transform:translate(calc(-25px - var(--n)*34px),calc(-12px + var(--n)*6px)) rotate(-20deg)}}
 
-/* La boule conserve ses proportions ; seule la longueur de la tige suit la pile. */
-#deroulement .wish-margin{--drawing:clamp(156px,14vw,210px);position:absolute;top:2px;bottom:39px;right:clamp(-28px,-1.9vw,-15px);width:var(--drawing);pointer-events:none;color:#f8f6df;opacity:.72;z-index:-1}
-.wish-margin .wish-flower{width:74%;height:auto;margin-left:5%;transform-origin:50% 50%}
-.wish-margin .wish-stem{position:absolute;left:0;top:calc(var(--drawing)*.3658);width:100%;height:calc(100% - var(--drawing)*.3658)}
-.wish-margin .wish-loose{left:32%;top:calc(var(--drawing)*.24)}
-@media(max-width:800px){#deroulement .wish-margin{--drawing:clamp(102px,16vw,145px);right:-12px;top:6px;bottom:42px;opacity:.59}#deroulement .process-deck{margin-right:15px}}
-@media(max-width:560px){#deroulement .wish-margin{--drawing:clamp(92px,24vw,125px);top:1.55rem;right:-7px;bottom:48px}#deroulement .center-heading h2{padding-right:clamp(57px,18vw,92px)}#deroulement .process-deck{margin-right:18px}}
+
+/* Un pissenlit vu de côté, solidaire d’une tige qui sort de la scène à droite. */
+.wish-sprig{position:absolute;top:clamp(7px,1vw,18px);right:-5px;width:clamp(285px,30vw,442px);color:#fbf5df;opacity:.88;transform-origin:100% 77%}
+.wish-botanical{display:block;width:100%;height:auto;overflow:visible}
+.wish-sprig .wish-loose{left:17%;top:32%}
+@keyframes wish-lean{from{transform:rotate(-1.3deg)}to{transform:rotate(1.1deg)}}
+@media(prefers-reduced-motion:no-preference){.wish-sprig{animation:wish-lean 6.7s ease-in-out infinite alternate}}
+@media(max-width:800px){.wish-sprig{width:clamp(214px,31vw,272px);right:-9px;top:15px}}
+@media(max-width:560px){.wish-sprig{width:clamp(192px,50vw,252px);right:clamp(-56px,-11vw,-35px);top:47px;opacity:.8}#deroulement .center-heading h2{padding-right:clamp(94px,27vw,140px)}}
