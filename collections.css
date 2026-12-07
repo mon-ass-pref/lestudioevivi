@@ -82,3 +82,22 @@
 .site-footer .footer-credit strong{display:inline;font:inherit;font-weight:600;margin:0}
 @media(max-width:800px){#contact .contact-grid{grid-template-columns:1fr}#contact .contact-copy{border-radius:25px 25px 0 0}#contact #contact-form.contact-panel{border-radius:0 0 25px 25px}.site-footer .footer-bar{grid-template-columns:1fr;justify-items:center;text-align:center}.site-footer .footer-credit{text-align:center}.directory-rings{width:2.9rem}}
 @media(max-width:480px){#contact .contact-grid{width:calc(100% - 24px)}.directory-inner{gap:1rem;min-height:95px}.directory-arrow{margin-left:.1em}}
+
+/* Aigrettes de pissenlit : ce décor reste sous le contenu interactif. */
+#deroulement{position:relative;isolation:isolate}
+#deroulement>.experience-inner{position:relative;z-index:1}
+.wish-meadow{position:absolute;inset:0;pointer-events:none;overflow:hidden;color:#f8f6df;z-index:0}
+.wish-defs{position:absolute}
+.wish-stalk{position:absolute;width:clamp(170px,19vw,285px);right:6%;top:10px;opacity:.72}
+.wish-flower{display:block;width:100%;height:auto;transform-origin:75% 100%}
+.wish-flight,.wish-loose{position:absolute;display:block;pointer-events:none}
+.wish-flight{width:var(--size);left:100%;top:var(--y);opacity:var(--alpha)}
+.wish-flight svg,.wish-loose svg{display:block;width:100%;height:auto;transform:rotate(var(--tilt,0deg))}
+.wish-loose{width:clamp(17px,2vw,29px);top:22%;left:30%;opacity:0}
+@keyframes wish-breeze{0%{transform:translate(5vw,25px)}32%{transform:translate(-29vw,var(--lift))}68%{transform:translate(-68vw,10px)}100%{transform:translate(-108vw,var(--lift))}}
+@keyframes wish-roll{from{transform:rotate(calc(var(--tilt) - 16deg))}to{transform:rotate(calc(var(--tilt) + 22deg))}}
+@keyframes wish-release{0%{transform:translate(0,0) rotate(-5deg);opacity:0}10%{opacity:.9}63%{opacity:.75}100%{transform:translate(calc(-125px - var(--n)*25px),calc(-30px + var(--n)*15px)) rotate(32deg);opacity:0}}
+@keyframes wish-sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+@media(prefers-reduced-motion:no-preference){.wish-flower{animation:wish-sway 5.2s ease-in-out infinite alternate}.wish-flight{animation:wish-breeze var(--t) linear var(--delay) infinite}.wish-flight svg{animation:wish-roll 3.4s ease-in-out var(--delay) infinite alternate}.wish-loose{animation:wish-release 10.8s ease-out var(--wait) infinite}}
+@media(max-width:740px){.wish-stalk{width:136px;right:-18px;top:3px;opacity:.43}.wish-flight{width:calc(var(--size)*.82);opacity:calc(var(--alpha)*.78)}.wish-flight:nth-of-type(even){display:none}}
+@media(prefers-reduced-motion:reduce){.wish-flight{display:none}.wish-loose{opacity:.6;transform:translate(calc(-25px - var(--n)*34px),calc(-12px + var(--n)*6px)) rotate(-20deg)}}
