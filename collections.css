@@ -88,7 +88,7 @@
 #deroulement>.experience-inner{position:relative;z-index:1}
 .wish-meadow{position:absolute;inset:0;pointer-events:none;overflow:hidden;color:#f8f6df;z-index:0}
 .wish-defs{position:absolute}
-.wish-stalk{position:absolute;width:clamp(170px,19vw,285px);right:6%;top:10px;opacity:.72}
+
 .wish-flower{display:block;width:100%;height:auto;transform-origin:75% 100%}
 .wish-flight,.wish-loose{position:absolute;display:block;pointer-events:none}
 .wish-flight{width:var(--size);left:100%;top:var(--y);opacity:var(--alpha)}
@@ -99,5 +99,13 @@
 @keyframes wish-release{0%{transform:translate(0,0) rotate(-5deg);opacity:0}10%{opacity:.9}63%{opacity:.75}100%{transform:translate(calc(-125px - var(--n)*25px),calc(-30px + var(--n)*15px)) rotate(32deg);opacity:0}}
 @keyframes wish-sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
 @media(prefers-reduced-motion:no-preference){.wish-flower{animation:wish-sway 5.2s ease-in-out infinite alternate}.wish-flight{animation:wish-breeze var(--t) linear var(--delay) infinite}.wish-flight svg{animation:wish-roll 3.4s ease-in-out var(--delay) infinite alternate}.wish-loose{animation:wish-release 10.8s ease-out var(--wait) infinite}}
-@media(max-width:740px){.wish-stalk{width:136px;right:-18px;top:3px;opacity:.43}.wish-flight{width:calc(var(--size)*.82);opacity:calc(var(--alpha)*.78)}.wish-flight:nth-of-type(even){display:none}}
+@media(max-width:740px){.wish-flight{width:calc(var(--size)*.82);opacity:calc(var(--alpha)*.78)}.wish-flight:nth-of-type(even){display:none}}
 @media(prefers-reduced-motion:reduce){.wish-flight{display:none}.wish-loose{opacity:.6;transform:translate(calc(-25px - var(--n)*34px),calc(-12px + var(--n)*6px)) rotate(-20deg)}}
+
+/* La boule conserve ses proportions ; seule la longueur de la tige suit la pile. */
+#deroulement .wish-margin{--drawing:clamp(156px,14vw,210px);position:absolute;top:2px;bottom:39px;right:clamp(-28px,-1.9vw,-15px);width:var(--drawing);pointer-events:none;color:#f8f6df;opacity:.72;z-index:-1}
+.wish-margin .wish-flower{width:74%;height:auto;margin-left:5%;transform-origin:50% 50%}
+.wish-margin .wish-stem{position:absolute;left:0;top:calc(var(--drawing)*.3658);width:100%;height:calc(100% - var(--drawing)*.3658)}
+.wish-margin .wish-loose{left:32%;top:calc(var(--drawing)*.24)}
+@media(max-width:800px){#deroulement .wish-margin{--drawing:clamp(102px,16vw,145px);right:-12px;top:6px;bottom:42px;opacity:.59}#deroulement .process-deck{margin-right:15px}}
+@media(max-width:560px){#deroulement .wish-margin{--drawing:clamp(92px,24vw,125px);top:1.55rem;right:-7px;bottom:48px}#deroulement .center-heading h2{padding-right:clamp(57px,18vw,92px)}#deroulement .process-deck{margin-right:18px}}
