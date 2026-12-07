@@ -68,7 +68,6 @@ const processSteps=[
 ];
 let processIndex=0;
 let processSoundEnabled=true;
-let processChanging=false;
 const leafRustleAudio=$('#page-turn-audio');
 leafRustleAudio.volume=.12;
 function playLeafRustle(){
@@ -101,39 +100,16 @@ function updateProcessContent(index){
   button.setAttribute('aria-pressed',String(active));
  });
 }
-async function renderProcess(index){
+let cardTravel=null;
+function renderProcess(index){
  const target=(index+processSteps.length)%processSteps.length;
- if(processChanging||target===processIndex)return;
+ if(target===processIndex)return;
+ updateProcessContent(target);
  playLeafRustle();
- if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){updateProcessContent(target);return;}
- processChanging=true;
- const panel=$('.process-current'),upcoming=$('#process-upcoming'),deck=$('.process-deck');
- const currentBounds=panel.getBoundingClientRect(),nextBounds=upcoming.getBoundingClientRect();
- const forward=target===(processIndex+1)%processSteps.length;
- const incoming=panel.cloneNode(true);
- incoming.classList.add('process-entering');
- incoming.removeAttribute('aria-live');incoming.removeAttribute('aria-atomic');
- incoming.setAttribute('aria-hidden','true');
- $$('[id]',incoming).forEach(element=>element.removeAttribute('id'));
- $('.process-kicker',incoming).textContent=processSteps[target].kicker;
- $('h3',incoming).textContent=processSteps[target].title;
- $('p:last-child',incoming).textContent=processSteps[target].description;
- deck.append(incoming);
- deck.setAttribute('aria-busy','true');
- const startTransform=forward
-  ?`translate(${nextBounds.left-currentBounds.left}px, ${nextBounds.top-currentBounds.top}px) scale(${nextBounds.width/currentBounds.width}, ${nextBounds.height/currentBounds.height}) rotate(4deg)`
-  :'translateY(12px) scale(.98)';
- const timing={duration:600,easing:'cubic-bezier(.22,.65,.3,1)',fill:'both'};
- const outgoing=panel.animate([{opacity:1},{opacity:0}],{...timing,duration:380});
- const preview=upcoming.animate([{opacity:getComputedStyle(upcoming).opacity},{opacity:0}],{...timing,duration:160});
- const entering=incoming.animate([
-  {opacity:.25,transform:startTransform,background:'#eff2e5'},
-  {opacity:1,transform:'translate(0,0) scale(1) rotate(0)',background:'#e2e8d5'}
- ],timing);
- try{await entering.finished;updateProcessContent(target);}
- finally{
-  incoming.remove();outgoing.cancel();preview.cancel();
-  deck.removeAttribute('aria-busy');processChanging=false;
+ if(cardTravel)cardTravel.cancel();
+ const panel=$('.process-current');
+ if(panel.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  cardTravel=panel.animate([{transform:'translate(7px, 2px) rotate(.35deg)'},{transform:'translate(0, 0) rotate(0)'}],{duration:270,easing:'ease-out'});
  }
 }
 $('#process-upcoming').addEventListener('click',()=>renderProcess(processIndex+1));

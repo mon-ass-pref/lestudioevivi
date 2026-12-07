@@ -7,3 +7,26 @@
 .baptism-prices{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:clamp(1rem,4vw,4rem);background:#f5e6e5;border:1px solid #dec8c4;padding:clamp(1.4rem,3.8vw,3.5rem);margin-top:clamp(2.5rem,5vw,4.75rem)}.baptism-prices>div>p:not(.eyebrow){margin:.85rem 0 0}.baptism-rates{min-width:0}.rate-lines{margin:0}.rate-lines>div{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:1rem;align-items:baseline;border-bottom:1px solid var(--rule);padding:.85rem 0}.rate-lines dt{font-size:1rem;line-height:1.5}.rate-lines dd{margin:0;font:normal 1.7rem/1.1 var(--serif);white-space:nowrap}.rate-lines small{display:block;color:#675953;font-size:.89rem;line-height:1.5}.baptism-rates .tarif-cta{display:inline-block;margin-top:.7rem}.session-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.4rem}.session-grid article{border:1px solid var(--rule);padding:clamp(1.15rem,2.6vw,2.5rem);background:var(--paper)}.session-grid h4{font-size:clamp(1.85rem,3vw,2.65rem)}.session-grid .rate-lines{margin-top:.7rem}.session-grid .rate-lines>div:last-child{border-bottom:0}
 @media(max-width:740px){.wedding-packs,.session-grid,.baptism-prices{grid-template-columns:minmax(0,1fr)}.w-pack{display:grid;grid-template-columns:1fr auto;column-gap:1rem}.w-pack .pack-top,.w-pack .pack-copy,.w-pack .tarif-cta{grid-column:1/-1}.w-pack h4,.w-pack .pack-price{align-self:center}.w-pack .pack-price{margin:0}.w-pack .pack-top{margin-bottom:.8rem}.w-pack .pack-copy{margin:.85rem 0}.w-pack .tarif-cta{justify-self:start}.collection-nav a{padding:.52rem .9rem}.baptism-prices{gap:1rem}}
 @media(max-width:360px){.w-pack{display:flex}.w-pack .pack-price{align-self:flex-start;margin:.45rem 0}.w-pack h4{align-self:flex-start}}
+
+/* Les quatre arches s'alignent sur une seule rangée sur grand écran. */
+#univers.section-wrap{width:100%;max-width:none;padding-inline:0}
+#univers>.section-heading,#univers>.other-univers{width:min(1240px,calc(100% - clamp(36px,8vw,112px)));margin-inline:auto}
+#univers>.service-grid{width:100%;padding-inline:clamp(12px,1.35vw,26px);box-sizing:border-box}
+#univers .service-card{min-width:0;padding-top:0}
+#univers .service-image{border-radius:49% 49% 0 0 / 40% 40% 0 0;overflow:hidden;height:auto;aspect-ratio:4/5}
+#univers .service-image img{width:100%;height:100%;object-fit:cover}
+#univers .other-univers{display:block}
+#univers .other-univers>.section-heading{margin:0 0 clamp(20px,3vw,38px)}
+#univers .other-univers h2{margin:0}
+#univers .other-list{max-width:none}
+@media(max-width:600px){#univers>.section-heading h2,#univers .other-univers h2{font-size:clamp(1.25rem,6.45vw,2.1rem);line-height:1.16}}
+/* Un peu d'air autour du médaillon de l'en-tête. */
+:root{--header-height:140px}
+.site-header .brand-logo{width:calc(var(--header-height) - 13px)}
+@media(max-width:800px){:root{--header-height:112px}}
+.about-paper{border:1px solid #aebd9c;box-shadow:inset 1px 2px 2px #ffffff94,inset -2px -3px 2px #7485634a,0 3px 0 #92a37f,0 8px 10px -4px #28332170,0 20px 30px -9px #26351f5c}
+.about-paper svg{transform-origin:50% 90%}
+@keyframes vivi-flower-sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+@media(prefers-reduced-motion:no-preference){.about-paper svg{animation:vivi-flower-sway 4.4s ease-in-out infinite}}
+/* La carte arrière et la fiche active gardent leur surface pendant toute la transition. */
+.process-deck .process-upcoming,.process-deck .process-upcoming:hover{opacity:1;background:#cbd2bf}
