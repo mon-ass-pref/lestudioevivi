@@ -68,21 +68,38 @@ const processSteps=[
 ];
 let processIndex=0;
 let processSoundEnabled=true;
-const leafRustleAudio=$('#page-turn-audio');
+const leafRustleAudio=$('#page-turn-audio'),soundControl=$('#process-sound');
+const desktopSound=window.matchMedia('(min-width: 801px) and (hover: hover) and (pointer: fine)');
+const coarseInput=window.matchMedia('(any-pointer: coarse)');
+const canPlayRustle=()=>desktopSound.matches&&!coarseInput.matches&&!navigator.userAgentData?.mobile;
+const rustleSource=leafRustleAudio.dataset.src||leafRustleAudio.getAttribute('src');
+function syncRustle(){
+ const available=canPlayRustle(),enabled=available&&processSoundEnabled;
+ soundControl.style.display=available?'':'none';
+ soundControl.disabled=!available;
+ soundControl.setAttribute('aria-pressed',String(enabled));
+ soundControl.setAttribute('aria-label',enabled?'Couper le bruissement':'Activer le bruissement');
+ $('span',soundControl).textContent=enabled?'Son activé':'Son coupé';
+ leafRustleAudio.muted=!enabled;
+ if(!enabled)leafRustleAudio.pause();
+ if(!available&&leafRustleAudio.hasAttribute('src')){leafRustleAudio.removeAttribute('src');leafRustleAudio.load();}
+}
+for(const query of [desktopSound,coarseInput]){
+ if(query.addEventListener)query.addEventListener('change',syncRustle);else query.addListener(syncRustle);
+}
 leafRustleAudio.volume=.12;
+syncRustle();
 function playLeafRustle(){
- if(!processSoundEnabled)return;
+ if(!canPlayRustle()||!processSoundEnabled||!rustleSource)return;
+ if(!leafRustleAudio.hasAttribute('src'))leafRustleAudio.src=rustleSource;
  leafRustleAudio.currentTime=0;
  const playback=leafRustleAudio.play();
  if(playback)playback.catch(()=>{});
 }
-$('#process-sound').addEventListener('click',()=>{
+soundControl.addEventListener('click',()=>{
+ if(!canPlayRustle())return;
  processSoundEnabled=!processSoundEnabled;
- const button=$('#process-sound');
- button.setAttribute('aria-pressed',String(processSoundEnabled));
- button.setAttribute('aria-label',processSoundEnabled?'Couper le bruissement':'Activer le bruissement');
- $('span',button).textContent=processSoundEnabled?'Son activé':'Son coupé';
- if(!processSoundEnabled)leafRustleAudio.pause();
+ syncRustle();
 });
 const processPanel=$('.process-current'),processBack=$('#process-upcoming'),processDeck=$('.process-deck');
 function showCurrent(index){
