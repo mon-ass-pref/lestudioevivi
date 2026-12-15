@@ -112,12 +112,26 @@
 @media(max-width:800px){.wish-sprig{width:clamp(214px,31vw,272px);right:-9px;top:15px}}
 @media(max-width:560px){.wish-sprig{width:clamp(192px,50vw,252px);right:clamp(-56px,-11vw,-35px);top:47px;opacity:.8}#deroulement .center-heading h2{padding-right:clamp(94px,27vw,140px)}}
 
-/* Prise de rendez-vous : le bouton Google remplace le lien de secours. */
+/* Accès au planning depuis la carte de contact. */
 .studio-booking{margin-top:1.35rem}
-#contact .studio-booking:has(button) .booking-direct{display:none}
-#contact .studio-booking :is(button,.booking-direct){display:inline-flex;align-items:center;justify-content:center;gap:.7rem;max-width:100%;height:auto;min-height:50px;margin:0;padding:13px 22px;white-space:normal;text-align:center;text-decoration:none;background:#526344!important;color:white!important;border:1px solid #526344;border-radius:24px 7px;box-shadow:0 4px 10px #3543291a;font:600 .92rem/1.35 var(--sans);cursor:pointer}
-#contact .studio-booking :is(button,.booking-direct)::before{content:"";position:static;inset:auto;opacity:1;border:0;border-radius:0;flex:0 0 19px;height:19px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5'/%3E%3C/svg%3E")}
-#contact .studio-booking :is(button,.booking-direct):hover{background:#3e5032!important}
-#contact .studio-booking :is(button,.booking-direct):focus-visible{outline:2px solid #354329;outline-offset:4px}
+#contact .studio-booking .booking-direct{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;max-width:100%;height:auto;min-height:50px;margin:0;padding:13px 22px;white-space:normal;text-align:center;text-decoration:none;background:#526344!important;color:white!important;border:1px solid #526344;border-radius:24px 7px;box-shadow:0 4px 10px #3543291a;font:600 .92rem/1.35 var(--sans);cursor:pointer}
+#contact .studio-booking .booking-direct::before{content:"";position:static;inset:auto;opacity:1;border:0;border-radius:0;flex:0 0 19px;height:19px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5'/%3E%3C/svg%3E")}
+#contact .studio-booking .booking-direct:hover{background:#3e5032!important}
+#contact .studio-booking .booking-direct:focus-visible{outline:2px solid #354329;outline-offset:4px}
 #contact .studio-booking p{color:#49573e;font-size:.84rem;line-height:1.5;margin:.5rem 0 0}
-@media(max-width:560px){#contact .studio-booking :is(button,.booking-direct){width:100%;padding-inline:12px}}
+@media(max-width:560px){#contact .studio-booking .booking-direct{width:100%;padding-inline:12px}}
+
+/* Planning : panneau opaque et indépendant des styles de la page Google. */
+#booking-dialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:0;width:min(910px,92vw);max-width:100%;height:min(690px,84vh);height:min(690px,84dvh);max-height:100%;background:#fff;opacity:1;border:0;border-radius:20px;overflow:hidden;box-shadow:0 20px 70px #16241055}
+#booking-dialog[open]{display:flex;flex-direction:column}
+#booking-dialog::backdrop{background:rgba(28,38,25,.75);backdrop-filter:blur(5px)}
+#booking-dialog .booking-bar{flex:none;display:flex;align-items:center;justify-content:space-between;padding:6px 10px 6px 20px;background:#eef1e8;color:#354329;border-bottom:1px solid #d5dacd}
+#booking-dialog .booking-bar a{font-size:14px;text-decoration:underline;text-underline-offset:3px}
+#booking-dialog .dialog-close{position:static;background:#fff;color:#354329;width:40px;height:40px;line-height:1;display:grid;place-items:center}
+#booking-dialog iframe{display:block;flex:1 1 0;min-height:0;width:100%;background:#fff;border:0;opacity:1;color-scheme:light}
+#contact-form{scroll-margin-top:12px}
+.site-footer .footer-rdv{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 16px;font-size:.86rem;color:#fff;background:#526344;border-radius:20px 6px;white-space:nowrap}
+.site-footer .footer-rdv:hover{background:#3e5032}
+@media(min-width:801px) and (max-width:1120px){.site-header #navigation{gap:clamp(9px,1.3vw,15px);font-size:clamp(12px,1.42vw,14px)}.site-header #navigation .nav-contact{padding-inline:13px}.site-header{padding-inline:2vw}}
+@media(max-width:800px){.site-header #navigation{max-height:calc(100dvh - var(--header-height));overflow-y:auto;overscroll-behavior:contain}.site-header #navigation .nav-contact{justify-content:center;flex-shrink:0}}
+@media(max-width:600px){#booking-dialog{width:calc(100vw - 16px);height:92vh;height:92dvh;border-radius:16px}#booking-dialog .booking-bar{padding-left:14px}.site-footer .footer-rdv{flex-basis:100%;max-width:260px}}
